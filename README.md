@@ -74,11 +74,11 @@ The two exports contain 167,622 labeled pairs, including 135,020 development pai
 | Fit a binary verifier | [Training notebook](training/HalluGuard_Training.ipynb) | Original development and test files, the base model and a GPU |
 | Compare checkpoints and measure overlap | [Evaluation notebook](evaluation/Baseline_and_Overlap_Analysis.ipynb) | Original ordered exports and both checkpoints |
 
-The public release includes six hand-written [example pairs](examples/sample_pairs.csv), aggregate results and the [research paper](docs/HalluGuard_Final_Research_Paper.pdf). The original development and test exports, individual research predictions and reviewer records are excluded. The generation notebook demonstrates a later workflow for new examples. It cannot regenerate the archived research corpus from the available records.
+The public release includes six hand-written [example pairs](examples/sample_pairs.csv), aggregate results and the [research paper](docs/HalluGuard_Final_Research_Paper.pdf). The original development and test exports, individual research predictions and reviewer records are excluded. The [three prompt templates](generation/prompts/) used throughout dataset generation cover questions, independent claims and premise edits. The notebook uses the same templates. The archived CSVs lack the source and retrieval records needed to recreate each pair.
 
 ## Research documentation
 
-- [Methodology](docs/Methodology.md) explains the classifier, retrieval and later review process.
+- [Methodology](docs/Methodology.md) explains the classifier, retrieval, generation prompts and review process.
 - [Dataset description](docs/Dataset_Description.md) gives counts, label definitions and data availability.
 - [Reproducibility guide](docs/Reproducibility_Guide.md) distinguishes public checks from experiments that need additional inputs.
 - [Research limitations](docs/Research_Limitations.md) discusses reference labels, source overlap and uncertainty.

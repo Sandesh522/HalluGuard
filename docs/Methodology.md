@@ -4,9 +4,9 @@ The classifier receives a passage and one claim. Label 1 means that the passage 
 
 ## Evidence construction
 
-The [paper](HalluGuard_Final_Research_Paper.pdf) describes English PDF extraction with pdfplumber, NLTK sentence segmentation and page-local chunks of roughly 400 characters. It reports using ChatGPT, Gemini, Claude and DeepSeek in generation. A source chunk provides context for a question. A separate prompt receives the question alone to produce the claim.
+The [paper](HalluGuard_Final_Research_Paper.pdf) describes English PDF extraction with pdfplumber, NLTK sentence segmentation and page-local chunks of roughly 400 characters. We used ChatGPT, Gemini, Claude and DeepSeek with the same three prompt templates throughout dataset generation. The [question prompt](../generation/prompts/01_questions.txt) asks for one factual question about a source chunk. The [claim prompt](../generation/prompts/02_claims.txt) asks a model to answer from its own knowledge without access to the source.
 
-Only the question enters retrieval. BGE-large-en-v1.5 encodes the question and chunks as normalized vectors. FAISS IndexFlatIP retrieves the four nearest chunks. Sentences are ranked by cosine similarity to the question, with a 0.05 bonus for a sentence containing digits. The intended group has one supporting premise and two unsupported alternatives. The historical exports do not preserve enough information to reconstruct each group. See the [data description](Dataset_Description.md).
+Only the question enters retrieval. BGE-large-en-v1.5 encodes the question and chunks as normalized vectors. FAISS IndexFlatIP retrieves the four nearest chunks. Sentences are ranked by cosine similarity to the question, with a 0.05 bonus for a sentence containing digits. The [editing prompt](../generation/prompts/03_edits.txt) keeps the highest-ranked premise intact and requests one factual change in each of the next two. The intended group has one supporting premise and two unsupported alternatives. The historical exports do not preserve enough information to reconstruct each group. See the [data description](Dataset_Description.md).
 
 ## Training and scoring
 
@@ -16,10 +16,10 @@ Training uses AdamW, a learning rate of 8 × 10⁻⁶, weight decay 0.02, a cosi
 
 For the main comparison, use the probability at entailment index 0 for the original model and support index 1 for HalluGuard. Predict 1 at or above 0.50. The secondary rules use native three-way argmax and the saved HalluGuard cutoff. The majority baseline always rejects. The lexical baseline checks whether all distinct case-folded claim words occur in the premise.
 
-## A later workflow for new data
+## Screening and review in the generation notebook
 
-The [generation notebook](../generation/Dataset_Generation_v2.ipynb) implements additional safeguards for future runs. The [three prompt files](../generation/prompts/) contain the instructions before the notebook appends each JSON input. A new API request or clean manual conversation isolates each answer. Retain null answers and skipped edits in the run log.
+The [generation notebook](../generation/Dataset_Generation_v2.ipynb) appends a JSON input to each of the three templates. It also includes checks for new runs. A new API request or clean manual conversation isolates each answer. Retain null answers and skipped edits in the run log.
 
-Rank one remains unchanged. An editor proposes one short substitution in each other sentence. The notebook rejects malformed changes and duplicate pairs. A separate DeBERTa NLI classifier checks the original premises against the claim, the edited sentences against the claim and each source against its edit. By default each original must support the claim at 0.80 or higher. Both edits must contradict their sources and receive negative verdicts against the claim at 0.75 or higher. Strict mode requires contradictions against the claim as well.
+The notebook rejects malformed changes and duplicate pairs. A separate DeBERTa NLI classifier checks the original premises against the claim, the edited sentences against the claim and each source against its edit. By default each original must support the claim at 0.80 or higher. Both edits must contradict their sources and receive negative verdicts against the claim at 0.75 or higher. Strict mode requires contradictions against the claim as well.
 
 Human reviewers judge the shuffled pairs without seeing predicted labels or ranks. Only complete, approved triples enter the final export. These screening values are design choices for the later notebook. The archived evaluation starts from the existing labeled pairs and does not measure retrieval recall or the performance of the new filters.

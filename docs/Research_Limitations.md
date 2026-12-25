@@ -6,7 +6,7 @@ The [reported scores](../evaluation/metrics/overall_comparison.csv) measure agre
 
 ## Source records and partitioning
 
-The archived files contain text pairs and labels. They lack source IDs, question IDs, prompt histories and per-record model assignments. The training notebook documents the validation split within development. The available records do not establish how the outer test partition was selected, whether it was independent of earlier model results or whether it contains unseen documents. Treat the scores as descriptive of this particular test file.
+The archived files contain text pairs and labels. The [three prompt templates](../generation/prompts/) are public. The exports lack source IDs, question IDs, per-row model inputs and replies, and model assignments. The training notebook documents the validation split within development. The available records do not establish how the outer test partition was selected, whether it was independent of earlier model results or whether it contains unseen documents. Treat the scores as descriptive of this particular test file.
 
 Exact text reuse is common. For 18,289 test rows both fields occur somewhere in development, possibly in separate rows. Only 1,959 rows repeat neither string. The [overlap analysis](../evaluation/metrics/overlap_performance.csv) cannot rule out paraphrases or passages from the same document.
 
