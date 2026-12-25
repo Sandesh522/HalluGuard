@@ -8,6 +8,10 @@ The [paper](HalluGuard_Final_Research_Paper.pdf) describes English PDF extractio
 
 Only the question enters retrieval. BGE-large-en-v1.5 encodes the question and chunks as normalized vectors. FAISS IndexFlatIP retrieves the four nearest chunks. Sentences are ranked by cosine similarity to the question, with a 0.05 bonus for a sentence containing digits. The [editing prompt](../generation/prompts/03_edits.txt) keeps the highest-ranked premise intact and requests one factual change in each of the next two. The intended group has one supporting premise and two unsupported alternatives. The historical exports do not preserve enough information to reconstruct each group. See the [data description](Dataset_Description.md).
 
+## Label assignment
+
+Section IV-C of the [paper](HalluGuard_Final_Research_Paper.pdf) defines support using only the supplied premise. Retrieval rank and outside knowledge cannot establish support. Training and evaluation use the labels in the CSVs unchanged. The exports do not record who or what assigned each label. Section VI-G explains how this affects the interpretation of the results.
+
 ## Training and scoring
 
 The [training notebook](../training/HalluGuard_Training.ipynb) replaces the original three-class NLI head with two outputs and fine-tunes the model using class-weighted cross-entropy. The weights use development frequencies before the validation split. The premise comes first, the claim second, with up to 256 tokens for the pair. The classifier has no question or retrieval score input.
