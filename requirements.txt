@@ -1,5 +1,27 @@
+# Notebook runtime and inference
 notebook
-pandas
-sentencepiece
-torch
-transformers
+ipython
+pandas>=2.0
+sentencepiece>=0.2
+torch>=2.4
+transformers>=5.2,<6
+safetensors>=0.4
+
+# Fine-tuning and evaluation
+accelerate>=1.1
+datasets>=3.0
+numpy>=1.26
+scikit-learn>=1.4
+scipy>=1.11
+matplotlib>=3.7
+tqdm>=4.66
+
+# Fresh PDF generation
+pdfplumber>=0.11,<1
+nltk>=3.9,<4
+sentence-transformers>=5.2,<6
+faiss-cpu>=1.9,<2
+requests>=2.31,<3
+
+# Optional local Qwen3 adapter only
+# llama-cpp-python==0.3.19

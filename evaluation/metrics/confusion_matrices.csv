@@ -1,0 +1,31 @@
+group,rule,rows,tn,fp,fn,tp
+Overall,Majority,32602,21350,0,11252,0
+Overall,Lexical,32602,21178,172,10336,916
+Overall,NLI @ 0.50,32602,21026,324,7483,3769
+Overall,NLI argmax,32602,21020,330,7469,3783
+Overall,HalluGuard @ 0.50,32602,19025,2325,2210,9042
+Overall,HalluGuard @ 0.42,32602,18484,2866,1934,9318
+Both seen,Majority,18289,12599,0,5690,0
+Both seen,Lexical,18289,12581,18,5443,247
+Both seen,NLI @ 0.50,18289,12433,166,4832,858
+Both seen,NLI argmax,18289,12429,170,4822,868
+Both seen,HalluGuard @ 0.50,18289,10811,1788,1766,3924
+Both seen,HalluGuard @ 0.42,18289,10350,2249,1526,4164
+Premise only,Majority,10897,7188,0,3709,0
+Premise only,Lexical,10897,7070,118,3153,556
+Premise only,NLI @ 0.50,10897,7107,81,1787,1922
+Premise only,NLI argmax,10897,7106,82,1784,1925
+Premise only,HalluGuard @ 0.50,10897,6774,414,356,3353
+Premise only,HalluGuard @ 0.42,10897,6706,482,326,3383
+Claim only,Majority,1457,725,0,732,0
+Claim only,Lexical,1457,709,16,695,37
+Claim only,NLI @ 0.50,1457,691,34,335,397
+Claim only,NLI argmax,1457,690,35,335,397
+Claim only,HalluGuard @ 0.50,1457,672,53,54,678
+Claim only,HalluGuard @ 0.42,1457,663,62,48,684
+Neither seen,Majority,1959,838,0,1121,0
+Neither seen,Lexical,1959,818,20,1045,76
+Neither seen,NLI @ 0.50,1959,795,43,529,592
+Neither seen,NLI argmax,1959,795,43,528,593
+Neither seen,HalluGuard @ 0.50,1959,768,70,34,1087
+Neither seen,HalluGuard @ 0.42,1959,765,73,34,1087

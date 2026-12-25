@@ -1,0 +1,9 @@
+decision,count,archived,fresh,difference
+pred_050,TN,19025,19025,0
+pred_050,FP,2325,2325,0
+pred_050,FN,2210,2210,0
+pred_050,TP,9042,9042,0
+pred_042,TN,18484,18484,0
+pred_042,FP,2866,2866,0
+pred_042,FN,1934,1934,0
+pred_042,TP,9318,9318,0
