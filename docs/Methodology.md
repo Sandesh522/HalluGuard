@@ -4,13 +4,13 @@ The classifier receives a passage and one claim. Label 1 means that the passage 
 
 ## Evidence construction
 
-The [paper](HalluGuard_Final_Research_Paper.pdf) describes English PDF extraction with pdfplumber, NLTK sentence segmentation and page-local chunks of roughly 400 characters. We used ChatGPT, Gemini, Claude and DeepSeek with the same three prompt templates throughout dataset generation. The [question prompt](../generation/prompts/01_questions.txt) asks for one factual question about a source chunk. The [claim prompt](../generation/prompts/02_claims.txt) asks a model to answer from its own knowledge without access to the source.
+The workflow uses pdfplumber to extract English text from PDFs and NLTK to split it into sentences. It groups sentences from the same page into chunks of roughly 400 characters. We used ChatGPT, Gemini, Claude and DeepSeek with the same three prompt templates throughout dataset generation. The [question prompt](../generation/prompts/01_questions.txt) asks for one factual question about a source chunk. The [claim prompt](../generation/prompts/02_claims.txt) asks a model to answer from its own knowledge without access to the source.
 
 Only the question enters retrieval. BGE-large-en-v1.5 encodes the question and chunks as normalized vectors. FAISS IndexFlatIP retrieves the four nearest chunks. Sentences are ranked by cosine similarity to the question, with a 0.05 bonus for a sentence containing digits. The [editing prompt](../generation/prompts/03_edits.txt) keeps the highest-ranked premise intact and requests one factual change in each of the next two. The intended group has one supporting premise and two unsupported alternatives. The historical exports do not preserve enough information to reconstruct each group. See the [data description](Dataset_Description.md).
 
 ## Label assignment
 
-Section IV-C of the [paper](HalluGuard_Final_Research_Paper.pdf) defines support using only the supplied premise. Retrieval rank and outside knowledge cannot establish support. Training and evaluation use the labels in the CSVs unchanged. The exports do not record who or what assigned each label. Section VI-G explains how this affects the interpretation of the results.
+A claim is supported only if the supplied premise establishes every material assertion. Retrieval rank and outside knowledge cannot establish support. Training and evaluation use the labels in the CSVs unchanged. The exports do not record who or what assigned each label. See [Research limitations](Research_Limitations.md#reference-labels-and-decisions) for how this affects the interpretation of the results.
 
 ## Training and scoring
 

@@ -12,7 +12,7 @@ Exact text reuse is common. For 18,289 test rows both fields occur somewhere in 
 
 ## Reference labels and decisions
 
-Six distinct text pairs in development have conflicting labels. Three pairs have opposite labels across the two exports. The [paper](HalluGuard_Final_Research_Paper.pdf) also discusses a questionable supported label in test record 129. The aggregate metrics use the stored labels. They do not quantify annotator agreement.
+Six distinct text pairs in development have conflicting labels. Three pairs have opposite labels across the two exports. Test record 129 also has a questionable support label. The aggregate metrics use the stored labels. They do not quantify annotator agreement.
 
 The support score has no established probability calibration. Moving the cutoff from 0.50 to 0.42 recovers 276 additional supported pairs and accepts 541 additional unsupported pairs. The useful cutoff depends on the cost of these errors.
 

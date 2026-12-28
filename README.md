@@ -2,7 +2,7 @@
 
 HalluGuard checks whether a source passage supports an LLM-generated claim. A fine-tuned DeBERTa-v3 Large cross-encoder reads the passage and the claim together, then returns a verdict and a support score.
 
-[Try on Kaggle](https://www.kaggle.com/code/sandeshbhandari18/halluguard-model-showcase) · [Demo notebook](demo/HalluGuard_Model_Showcase.ipynb) · [Kaggle model](https://www.kaggle.com/models/sandeshbhandari18/halluguard-deberta-claim-verifier) · [Sample pairs](examples/sample_pairs.csv) · [Research paper](docs/HalluGuard_Final_Research_Paper.pdf)
+[Try on Kaggle](https://www.kaggle.com/code/sandeshbhandari18/halluguard-model-showcase) · [Demo notebook](demo/HalluGuard_Model_Showcase.ipynb) · [Kaggle model](https://www.kaggle.com/models/sandeshbhandari18/halluguard-deberta-claim-verifier) · [Sample pairs](examples/sample_pairs.csv)
 
 ## Try an example
 
@@ -74,7 +74,7 @@ The two exports contain 167,622 labeled pairs, including 135,020 development pai
 | Fit a binary verifier | [Training notebook](training/HalluGuard_Training.ipynb) | Original development and test files, the base model and a GPU |
 | Compare checkpoints and measure overlap | [Evaluation notebook](evaluation/Baseline_and_Overlap_Analysis.ipynb) | Original ordered exports and both checkpoints |
 
-The public release includes six hand-written [example pairs](examples/sample_pairs.csv), aggregate results and the [research paper](docs/HalluGuard_Final_Research_Paper.pdf). The original development and test exports, individual research predictions and reviewer records are excluded. The [three prompt templates](generation/prompts/) used throughout dataset generation cover questions, independent claims and premise edits. The archived CSVs lack the source and retrieval records needed to recreate each pair.
+The public release includes six hand-written [example pairs](examples/sample_pairs.csv) and aggregate results. The original development and test exports, individual research predictions and reviewer records are excluded. The [three prompt templates](generation/prompts/) used throughout dataset generation cover questions, independent claims and premise edits. The archived CSVs lack the source and retrieval records needed to recreate each pair.
 
 ## Research documentation
 
@@ -85,4 +85,4 @@ The public release includes six hand-written [example pairs](examples/sample_pai
 
 ## Model provenance
 
-HalluGuard starts from [Moritz Laurer's DeBERTa-v3 Large NLI checkpoint](https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli) and fine-tunes it for binary evidence support. The [paper](docs/HalluGuard_Final_Research_Paper.pdf) contains the experimental configuration and references.
+HalluGuard starts from [Moritz Laurer's DeBERTa-v3 Large NLI checkpoint](https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli) and fine-tunes it for binary evidence support. See [Training and scoring](docs/Methodology.md#training-and-scoring) for the experimental settings.

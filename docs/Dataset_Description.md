@@ -22,7 +22,7 @@ The development file was split by label using a 15% validation fraction and seed
 
 ## Provenance and availability
 
-The [paper](HalluGuard_Final_Research_Paper.pdf) describes textbook material, government reports and scientific publications. The archived rows lack document IDs, source URLs, question IDs, model assignments and edit histories. Their distribution differs from the intended one-positive, two-negative groups. Adjacent rows cannot be treated as reconstructed groups.
+The reported sources include textbooks, government reports and scientific publications. The archived rows lack document IDs, source URLs, question IDs, model assignments and edit histories. Their distribution differs from the intended one-positive, two-negative groups. Adjacent rows cannot be treated as reconstructed groups.
 
 The public [six hand-written examples](../examples/sample_pairs.csv) illustrate the decision rule. The two original CSVs and per-row research predictions are not distributed here. Reproducing training or rescoring requires access to the authorized original exports. The [aggregate results](../evaluation/metrics/) can be inspected without those inputs.
 
