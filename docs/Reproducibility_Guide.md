@@ -39,14 +39,16 @@ At a cutoff of 0.50, HalluGuard correctly classified 19,025 unsupported pairs an
 Use [requirements.txt](../requirements.txt) for a local notebook environment. The version ranges describe dependencies. The original experiments used Kaggle environments.
 
 - To score new text, follow the [showcase instructions](../README.md) and attach the [HalluGuard model](https://www.kaggle.com/models/sandeshbhandari18/halluguard-deberta-claim-verifier).
-- To inspect pair construction, run [generation v2](../generation/Dataset_Generation_v2.ipynb) with `MODE = "replay"` and both input paths blank. The `control` example produces four groups of three pairs for human review. The `teaching` example produces no eligible groups. Both recordings have 22 built-in checks and no reviewer approvals. An empty final CSV is expected.
+- To inspect how pairs are constructed, read the [three prompt templates](../generation/prompts/) alongside the [retrieval method](Methodology.md#evidence-construction).
 
-## Generate new pairs on Kaggle
+## Use the generation prompts
 
-1. Import the generation notebook in a private session. Select an authorized English text PDF, set `PDF_PATH`, choose a fresh `RUN_NAME` and change `MODE` to `"manual"` or `"api"`. Clear any example chunk IDs. Enable downloads for the required libraries and models.
-2. In manual mode, send each question packet with its passage. Use a fresh conversation for each answer and supply only the question packet for that stage. Enter each JSON reply as requested. Retrieval uses the question alone. Submit the edit packets separately. In API mode, set the providers and model IDs and supply the corresponding keys through Kaggle Secrets. Send only material you have permission to share.
-3. Save the run ZIP and `human_review.csv` privately. Have reviewers judge each shuffled pair using the [label definitions](Dataset_Description.md). Keep unresolved cases pending.
-4. Switch to replay, set a new run name, point `REPLAY_PATH` to the same run ZIP and `HUMAN_REVIEW_PATH` to its completed worksheet, then rerun the notebook. Inspect `halluguard_generated_dataset.csv` and the rejection log. Only complete approved groups reach the export.
+1. Send the [question prompt](../generation/prompts/01_questions.txt) with one authorized source passage and an ID.
+2. In a fresh conversation, send the [claim prompt](../generation/prompts/02_claims.txt) with only the question and its ID. Record a null answer if the model abstains.
+3. Use the question alone to retrieve and rank evidence. Supply the [edit prompt](../generation/prompts/03_edits.txt) with the ID, question, claim and three ranked premises. Keep the first premise unchanged and record any skipped edits.
+4. Check each pair against the [label definitions](Methodology.md#label-assignment). Keep source details, responses and review decisions with the new run.
+
+The public generation folder contains the prompts only. Applying them to new inputs cannot reconstruct the original CSVs.
 
 ## Re-score the archived test set
 

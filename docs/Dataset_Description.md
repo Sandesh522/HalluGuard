@@ -8,7 +8,7 @@ The archived comparison evaluates support for an individual claim given one pass
 | premise | The passage used as evidence |
 | label | 1 if every material assertion is supported, 0 if contradicted or insufficiently supported |
 
-The model reads the premise before the claim. The newer generation notebook exports premise, claim and label in that order. Select fields by name.
+The model reads the premise before the claim. Select fields by name.
 
 ## Reference labels
 

@@ -70,15 +70,15 @@ The two exports contain 167,622 labeled pairs, including 135,020 development pai
 | Task | Start here | Required inputs |
 |---|---|---|
 | Score a claim | [Model showcase](demo/HalluGuard_Model_Showcase.ipynb) | Fine-tuned model on Kaggle or a local copy |
-| Inspect PDF generation | [Generation notebook v2](generation/Dataset_Generation_v2.ipynb) and [prompts](generation/prompts/) | Built-in teaching examples run offline. Fresh runs require a text PDF and model access. |
+| Inspect the generation prompts | [Question, claim and edit templates](generation/prompts/) | No model or dataset is needed to read the prompts. |
 | Fit a binary verifier | [Training notebook](training/HalluGuard_Training.ipynb) | Original development and test files, the base model and a GPU |
 | Compare checkpoints and measure overlap | [Evaluation notebook](evaluation/Baseline_and_Overlap_Analysis.ipynb) | Original ordered exports and both checkpoints |
 
-The public release includes six hand-written [example pairs](examples/sample_pairs.csv), aggregate results and the [research paper](docs/HalluGuard_Final_Research_Paper.pdf). The original development and test exports, individual research predictions and reviewer records are excluded. The [three prompt templates](generation/prompts/) used throughout dataset generation cover questions, independent claims and premise edits. The notebook uses the same templates. The archived CSVs lack the source and retrieval records needed to recreate each pair.
+The public release includes six hand-written [example pairs](examples/sample_pairs.csv), aggregate results and the [research paper](docs/HalluGuard_Final_Research_Paper.pdf). The original development and test exports, individual research predictions and reviewer records are excluded. The [three prompt templates](generation/prompts/) used throughout dataset generation cover questions, independent claims and premise edits. The archived CSVs lack the source and retrieval records needed to recreate each pair.
 
 ## Research documentation
 
-- [Methodology](docs/Methodology.md) explains the classifier, retrieval, generation prompts and review process.
+- [Methodology](docs/Methodology.md) explains the classifier, retrieval, generation prompts and label assignment.
 - [Dataset description](docs/Dataset_Description.md) gives counts, label definitions and data availability.
 - [Reproducibility guide](docs/Reproducibility_Guide.md) distinguishes public checks from experiments that need additional inputs.
 - [Research limitations](docs/Research_Limitations.md) discusses reference labels, source overlap and uncertainty.

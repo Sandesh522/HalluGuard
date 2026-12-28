@@ -20,8 +20,8 @@ The support score has no established probability calibration. Moving the cutoff 
 
 The [paired intervals](../evaluation/metrics/confidence_intervals.csv) use 2,000 draws with seed 42, resampling groups of test pairs connected by a shared premise or claim. The full test set has 17,623 such groups. These intervals hold both models fixed. They exclude variation from retraining, alternative reference judgments, test selection and shifts in subject matter.
 
-The fine-tuned weights are hosted separately. The NLI comparison recorded the moving branch `main`. A model revision pinned in the later generation notebook cannot identify the exact revision used for that earlier run.
+The fine-tuned weights are hosted separately. The NLI comparison recorded the moving branch `main`. The exact checkpoint revision used for that run is unknown.
 
 ## Generation examples
 
-The [v2 workflow](../generation/Dataset_Generation_v2.ipynb) demonstrates retrieval, edits, screening and review on new inputs. Its prepared control reaches review with four groups. Its teaching example yields no eligible groups. Neither contains human approvals. These outcomes illustrate how screening affects coverage. They provide no estimate of generation success on new PDFs and cannot reconstruct the historical training data.
+In separate teaching demonstrations, prepared responses produced four groups for review and a fresh generation run produced none. Neither demonstration included human approvals. These examples cannot establish how often generation succeeds on new PDFs or reconstruct the historical training data.

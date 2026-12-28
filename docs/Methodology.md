@@ -20,10 +20,8 @@ Training uses AdamW, a learning rate of 8 × 10⁻⁶, weight decay 0.02, a cosi
 
 For the main comparison, use the probability at entailment index 0 for the original model and support index 1 for HalluGuard. Predict 1 at or above 0.50. The secondary rules use native three-way argmax and the saved HalluGuard cutoff. The majority baseline always rejects. The lexical baseline checks whether all distinct case-folded claim words occur in the premise.
 
-## Screening and review in the generation notebook
+## Using the prompts for new examples
 
-The [generation notebook](../generation/Dataset_Generation_v2.ipynb) appends a JSON input to each of the three templates. It also includes checks for new runs. A new API request or clean manual conversation isolates each answer. Retain null answers and skipped edits in the run log.
+Append one JSON input to each [prompt template](../generation/prompts/). Use a fresh conversation or a separate API request for each claim. Supply only the question and its ID. Keep the source passage and retrieval results out of that request.
 
-The notebook rejects malformed changes and duplicate pairs. A separate DeBERTa NLI classifier checks the original premises against the claim, the edited sentences against the claim and each source against its edit. By default each original must support the claim at 0.80 or higher. Both edits must contradict their sources and receive negative verdicts against the claim at 0.75 or higher. Strict mode requires contradictions against the claim as well.
-
-Human reviewers judge the shuffled pairs without seeing predicted labels or ranks. Only complete, approved triples enter the final export. These screening values are design choices for the later notebook. The archived evaluation starts from the existing labeled pairs and does not measure retrieval recall or the performance of the new filters.
+For new examples, record unanswered questions and skipped edits. Check each edited sentence against its original and have reviewers judge the resulting pairs without seeing ranks or expected labels. The archived evaluation uses the existing labeled pairs and does not measure retrieval recall or how often new examples pass review.
